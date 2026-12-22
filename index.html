@@ -1,0 +1,887 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="名古屋手冊" />
+    <title>名古屋 12 天跨年慢旅手冊</title>
+    <style>
+        :root {
+            --bg: #eef6ff;
+            --surface: #ffffff;
+            --primary: #2d7dd2;
+            --primary-dark: #1d5ba1;
+            --primary-light: #d7e9fc;
+            --accent: #ff9f68;
+            --text: #1f334a;
+            --muted: #5c7591;
+            --border: #b8d4f2;
+            --shadow: 3px 3px 0px #b8d4f2;
+            --radius: 18px;
+            --danger: #e05a5a;
+            --ok: #2da56d;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", sans-serif;
+            background-color: var(--bg);
+            background-image: radial-gradient(#cde2f7 1.2px, transparent 1.2px);
+            background-size: 18px 18px;
+            color: var(--text);
+            padding-bottom: calc(82px + env(safe-area-inset-bottom));
+        }
+
+        header {
+            background: linear-gradient(135deg, #2d7dd2, #5ca4ea);
+            color: #fff;
+            padding: calc(14px + env(safe-area-inset-top)) 16px 14px;
+            border-bottom: 3px solid var(--primary-dark);
+            position: sticky;
+            top: 0;
+            z-index: 30;
+        }
+
+            header h1 {
+                margin: 0;
+                font-size: 1.18rem;
+                letter-spacing: 0.4px;
+            }
+
+            header p {
+                margin: 3px 0 0;
+                font-size: 0.8rem;
+                opacity: 0.94;
+            }
+
+        main {
+            max-width: 680px;
+            margin: 14px auto;
+            padding: 0 12px;
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.18s ease;
+        }
+
+            .page.active {
+                display: block;
+            }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(4px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card {
+            background: var(--surface);
+            border: 2px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 15px;
+            margin-bottom: 14px;
+        }
+
+            .card h2 {
+                margin: 0 0 10px;
+                font-size: 1.05rem;
+                color: var(--primary-dark);
+            }
+
+            .card ul {
+                margin: 6px 0 0;
+                padding-left: 18px;
+                font-size: 0.88rem;
+                line-height: 1.65;
+                color: var(--text);
+            }
+
+            .card li {
+                margin-bottom: 4px;
+            }
+
+        .badge {
+            display: inline-block;
+            padding: 2px 9px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            border: 1px solid var(--border);
+        }
+
+            .badge.warn {
+                background: #fff0e6;
+                color: #b5521c;
+                border-color: #f6c2a2;
+            }
+
+            .badge.ok {
+                background: #e6f7ee;
+                color: #1b6e47;
+                border-color: #a9dfc4;
+            }
+
+        .note {
+            background: #fff7ef;
+            border: 2px dashed #f5b68a;
+            border-radius: 14px;
+            padding: 10px 12px;
+            font-size: 0.84rem;
+            color: #8c471b;
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+
+        .jp-box {
+            background: #f5faff;
+            border: 1.5px dashed var(--border);
+            border-radius: 12px;
+            padding: 10px 12px;
+            font-size: 0.86rem;
+            line-height: 1.5;
+            margin-top: 8px;
+        }
+
+        .day-pills {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+            margin-bottom: 10px;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+
+            .day-pills::-webkit-scrollbar {
+                display: none;
+            }
+
+        .day-pill {
+            flex: 0 0 auto;
+            background: #fff;
+            border: 2px solid var(--border);
+            border-radius: 14px;
+            padding: 8px 12px;
+            cursor: pointer;
+            text-align: center;
+            min-width: 68px;
+            box-shadow: 2px 2px 0 var(--border);
+        }
+
+            .day-pill .d {
+                font-weight: 800;
+                font-size: 0.86rem;
+                color: var(--primary-dark);
+            }
+
+            .day-pill .w {
+                font-size: 0.72rem;
+                color: var(--muted);
+            }
+
+            .day-pill.active {
+                background: var(--primary);
+                border-color: var(--primary-dark);
+                box-shadow: 2px 2px 0 var(--primary-dark);
+            }
+
+                .day-pill.active .d, .day-pill.active .w {
+                    color: #fff;
+                }
+
+        .timeline-item {
+            border-left: 3px dashed var(--border);
+            padding-left: 14px;
+            margin-left: 6px;
+            padding-bottom: 14px;
+            position: relative;
+        }
+
+            .timeline-item::before {
+                content: "";
+                width: 12px;
+                height: 12px;
+                background: var(--accent);
+                border: 2px solid var(--primary-dark);
+                border-radius: 50%;
+                position: absolute;
+                left: -8px;
+                top: 4px;
+            }
+
+        .timeline-time {
+            font-weight: 800;
+            font-size: 0.85rem;
+            color: var(--primary-dark);
+        }
+
+        .timeline-title {
+            font-weight: 700;
+            font-size: 0.96rem;
+            margin: 3px 0 4px;
+        }
+
+        .timeline-meta {
+            font-size: 0.84rem;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        form.stack-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+            form.stack-form .full {
+                grid-column: 1 / -1;
+            }
+
+        input, select, button.btn {
+            font-family: inherit;
+            font-size: 16px;
+            padding: 10px 12px;
+            border-radius: 12px;
+            border: 2px solid var(--border);
+            background: #fff;
+            color: var(--text);
+            outline: none;
+            width: 100%;
+        }
+
+            input:focus, select:focus {
+                border-color: var(--primary);
+            }
+
+        button.btn {
+            background: var(--primary);
+            color: #fff;
+            font-weight: 700;
+            border-color: var(--primary-dark);
+            cursor: pointer;
+            box-shadow: 2px 2px 0 var(--primary-dark);
+        }
+
+        button.btn-sm {
+            width: auto;
+            padding: 5px 10px;
+            font-size: 0.78rem;
+            border-radius: 8px;
+            box-shadow: none;
+        }
+
+        button.btn-danger {
+            background: var(--danger);
+            border-color: #b43c3c;
+        }
+
+        .summary-boxes {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .stat {
+            background: #f5faff;
+            border: 2px solid var(--border);
+            border-radius: 14px;
+            padding: 10px 12px;
+        }
+
+            .stat .label {
+                font-size: 0.75rem;
+                color: var(--muted);
+            }
+
+            .stat .val {
+                font-size: 1.12rem;
+                font-weight: 800;
+                color: var(--primary-dark);
+                margin-top: 2px;
+            }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.83rem;
+        }
+
+        th, td {
+            padding: 8px 6px;
+            border-bottom: 1px dashed var(--border);
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            white-space: nowrap;
+        }
+
+        .check-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 10px 4px;
+            border-bottom: 1px dashed var(--border);
+        }
+
+            .check-item label {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                flex: 1;
+                font-size: 0.92rem;
+            }
+
+            .check-item input[type="checkbox"] {
+                width: 22px;
+                height: 22px;
+                accent-color: var(--primary);
+                flex-shrink: 0;
+            }
+
+            .check-item.done span {
+                text-decoration: line-through;
+                color: var(--muted);
+            }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255,255,255,0.96);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-top: 2px solid var(--border);
+            z-index: 40;
+            display: flex;
+            justify-content: space-around;
+            padding: 8px 4px calc(8px + env(safe-area-inset-bottom));
+        }
+
+            .bottom-nav button {
+                background: none;
+                border: none;
+                color: var(--muted);
+                font-size: 0.7rem;
+                font-weight: 700;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 2px;
+                padding: 2px 6px;
+                cursor: pointer;
+            }
+
+                .bottom-nav button .icon {
+                    font-size: 1.25rem;
+                }
+
+                .bottom-nav button.active {
+                    color: var(--primary);
+                }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>❄️ 名古屋 12 天跨年慢旅手冊</h1>
+        <p>2026/12/30（三）～ 2027/1/10（日）</p>
+    </header>
+
+    <main>
+        <!-- Page 1: 航班住宿 -->
+        <section id="page-flight" class="page active">
+            <div class="note">
+                🧳 <strong>行李提醒：</strong>1/1 退房可請飯店寄放至下午；1/10 建議先至中部機場寄放再輕裝逛常滑。
+                <div class="jp-box">
+                    <strong>退房寄放行李日文：</strong><br>
+                    チェックアウトした後、今日の午後まで荷物を預かっていただくことはできますか？
+                </div>
+            </div>
+            <div class="card">
+                <h2>✈️ 去程航班</h2>
+                <p><span class="badge">星宇航空 JX838</span></p>
+                <p><strong>日期：</strong>2026/12/30（三）</p>
+                <p><strong>時間：</strong>15:30 – 19:05（TPE → NGO）</p>
+            </div>
+            <div class="card">
+                <h2>✈️ 回程航班</h2>
+                <p><span class="badge">星宇航空 JX839</span></p>
+                <p><strong>日期：</strong>2027/1/10（日）</p>
+                <p><strong>時間：</strong>19:40 – 22:15（NGO → TPE）</p>
+            </div>
+            <div class="card">
+                <h2>🏨 住宿 1｜名古屋錦阿克特爾酒店（Hotel Actel）</h2>
+                <p><span class="badge ok">2026/12/30 – 2027/1/1</span></p>
+                <p><strong>區域：</strong>榮商圈周邊，逛 Alpen、PARCO、大須/駿河屋方便。</p>
+            </div>
+            <div class="card">
+                <h2>🏨 住宿 2｜Via Inn</h2>
+                <p><span class="badge ok">2027/1/1 – 2027/1/10</span></p>
+                <p><strong>區域：</strong>名古屋車站旁，放射線玩法天天回飯店免搬行李。</p>
+            </div>
+        </section>
+
+        <!-- Page 2: 每日行程 -->
+        <section id="page-schedule" class="page">
+            <div class="day-pills" id="dayPills"></div>
+            <div class="card" id="dayDetail"></div>
+        </section>
+
+        <!-- Page 3: 交通票券（詳細版） -->
+        <section id="page-transport" class="page">
+            <div class="card">
+                <h2>🎫 主要票券總覽</h2>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>票券名稱</th><th>參考價</th><th>適用範圍與重點</th></tr></thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>近鐵 5 日券（普通版）</strong></td>
+                                <td>¥4,900</td>
+                                <td>1/2–1/6 區間搭乘近鐵一般電車（急行/普通）。<br>搭「特急」需另買特急指定席券；三重交通巴士改刷 IC 卡。</td>
+                            </tr>
+                            <tr>
+                                <td><strong>名鐵犬山城下町切符</strong></td>
+                                <td>¥1,950</td>
+                                <td>名古屋出發成人參考價（金山 ¥2,050）。含來回車票、犬山城門票、有樂苑折價與老街店家優惠券。</td>
+                            </tr>
+                            <tr>
+                                <td><strong>名古屋地鐵週末環保票</strong></td>
+                                <td>¥620</td>
+                                <td>週末假日與 12/29–1/3 年末年始適用，當日搭地鐵 3 趟即回本。</td>
+                            </tr>
+                            <tr>
+                                <td><strong>IC 卡（Suica / ICOCA / manaca）</strong></td>
+                                <td>儲值制</td>
+                                <td>機場名鐵、市區地鐵、三重交通巴士、清洲城 JR 皆可直接逼卡。</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>✈️ 機場 ↔ 名古屋市區</h2>
+                <ul>
+                    <li><strong>去程（12/30）：</strong>中部國際機場 → 名鐵 <strong>μ-SKY 特急</strong>（24 分鐘，¥1,440 含特急券）至「金山站」→ 轉地鐵名城線至「榮站」（8 分鐘，¥210）。</li>
+                    <li><strong>回程（1/10）：</strong>名鐵名古屋站 → 中部國際機場（寄放行李）→ 名鐵常滑線往返常滑站（約 4–5 分鐘）→ 機場報到搭 JX839。</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2>🚌 1/2 長島 Outlet ＋ 名花之里交通拆解</h2>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>路段</th><th>交通方式</th><th>參考費用</th><th>五日券</th></tr></thead>
+                        <tbody>
+                            <tr>
+                                <td>名鐵巴士中心 → 長島溫泉 Outlet</td>
+                                <td>直達巴士（<strong>4 樓 22 號</strong>乘車處，約 50–55 分）</td>
+                                <td>¥1,400</td>
+                                <td><span class="badge warn">不適用</span></td>
+                            </tr>
+                            <tr>
+                                <td>長島溫泉 → 名花之里</td>
+                                <td>三重交通巴士（依當日時刻表候車）</td>
+                                <td>¥550</td>
+                                <td><span class="badge warn">不適用</span></td>
+                            </tr>
+                            <tr>
+                                <td>名花之里 → 近鐵長島站</td>
+                                <td>點燈期間直達巴士</td>
+                                <td>¥250</td>
+                                <td><span class="badge">PLUS版含</span></td>
+                            </tr>
+                            <tr>
+                                <td>近鐵長島站 → 近鐵名古屋</td>
+                                <td>近鐵電車</td>
+                                <td>依一般車資</td>
+                                <td><span class="badge ok">包含</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>🚆 1/3–1/6 近鐵區間與額外費用</h2>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>日期</th><th>路段</th><th>普通版 Pass</th><th>另外支付 / 備註</th></tr></thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>1/3</strong><br>御在所</td>
+                                <td>名古屋 ↔ 湯之山溫泉（四日市轉車）<br>湯之山溫泉 ↔ 御在所纜車前<br>AQUAIGNIS ↔ 湯之山溫泉</td>
+                                <td><span class="badge ok">電車免費</span></td>
+                                <td>公車刷 IC 卡（PLUS版才含巴士）<br>御在所纜車另購（持 Pass 享 7 折，¥2,600→約 ¥1,800）</td>
+                            </tr>
+                            <tr>
+                                <td><strong>1/4</strong><br>四日市</td>
+                                <td>近鐵名古屋 ↔ 近鐵四日市</td>
+                                <td><span class="badge ok">電車免費</span></td>
+                                <td>免買特急券，搭急行即可</td>
+                            </tr>
+                            <tr>
+                                <td><strong>1/5</strong><br>伊勢</td>
+                                <td>名古屋 ↔ 伊勢市／宇治山田<br>伊勢市／宇治山田 ↔ 內宮前</td>
+                                <td><span class="badge ok">電車免費</span></td>
+                                <td>搭急行免加價；若改搭特急需另購特急券約 ¥1,340/趟<br>內宮公車刷 IC 卡（PLUS版才含巴士）</td>
+                            </tr>
+                            <tr>
+                                <td><strong>1/6</strong><br>鳥羽／橫山</td>
+                                <td>名古屋 ↔ 鳥羽／鵜方<br>鳥羽 ↔ 鵜方<br>鵜方 ↔ 橫山展望台</td>
+                                <td><span class="badge ok">電車免費</span></td>
+                                <td>特急券另購<br>鵜方 ↔ 橫山需搭計程車（單程約 ¥1,800）</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>🏙️ 1/7–1/9 其他市區與近郊交通</h2>
+                <ul>
+                    <li><strong>1/7 犬山城：</strong>名鐵名古屋站「名鐵服務台」現場購買 <strong>犬山城下町切符（¥1,950）</strong>，可當天或提前一天買，搭特急免加價（搭 μ-SKY 需另購特急券）。</li>
+                    <li><strong>1/8 清洲城：</strong>不在名古屋地鐵範圍，搭 <strong>JR 東海道本線</strong>至清洲站（¥200）或名鐵至新清洲站（¥240），步行約 15 分鐘。</li>
+                    <li><strong>1/9 大須商店街：</strong>地鐵鶴舞線「大須觀音站」或名城線「上前津站」下車，全程步行可達。</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Page 4: 記帳 -->
+        <section id="page-expense" class="page">
+            <div class="card">
+                <h2>💰 新增花費（本機自動儲存）</h2>
+                <form class="stack-form" id="expenseForm">
+                    <input type="date" id="expDate" value="2026-12-30" required />
+                    <select id="expCat">
+                        <option>餐飲</option>
+                        <option>交通</option>
+                        <option>住宿</option>
+                        <option>門票</option>
+                        <option>伴手禮</option>
+                        <option>購物</option>
+                        <option>其他</option>
+                    </select>
+                    <input type="text" id="expItem" class="full" placeholder="項目（如：黑豚屋晚餐）" required />
+                    <input type="number" id="expAmt" placeholder="金額" min="0" step="any" required />
+                    <select id="expCur">
+                        <option value="JPY">JPY (¥)</option>
+                        <option value="TWD">TWD (NT$)</option>
+                    </select>
+                    <button type="submit" class="btn full">➕ 新增這筆花費</button>
+                </form>
+                <div style="font-size:0.82rem; color:var(--muted); display:flex; align-items:center; gap:6px;">
+                    <span>匯率：1 JPY =</span>
+                    <input type="number" id="rateInput" value="0.21" step="0.005" style="width:74px; padding:4px 8px; font-size:0.85rem;" onchange="renderExpenses()" />
+                    <span>TWD</span>
+                </div>
+            </div>
+            <div class="summary-boxes" id="expenseSummary"></div>
+            <div class="card">
+                <h2>🧾 花費明細</h2>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>日期</th><th>項目</th><th>金額</th><th></th></tr></thead>
+                        <tbody id="expenseBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Page 5: 行李清單 -->
+        <section id="page-packing" class="page">
+            <div class="card">
+                <h2>🧳 行李準備清單</h2>
+                <form class="stack-form" id="packingForm">
+                    <input type="text" id="packText" class="full" placeholder="新增要帶的物品（如：暖暖包）" required />
+                    <select id="packCat">
+                        <option>證件與金融</option>
+                        <option>衣物與保暖</option>
+                        <option>3C 與充電</option>
+                        <option>藥品與日用品</option>
+                        <option>其他</option>
+                    </select>
+                    <button type="submit" class="btn">➕ 新增</button>
+                </form>
+                <div id="packingList"></div>
+            </div>
+        </section>
+    </main>
+
+    <nav class="bottom-nav" id="mobileNav"></nav>
+
+    <script>
+  const TABS = [
+    { id: "flight", label: "航班住宿", icon: "✈️" },
+    { id: "schedule", label: "行程", icon: "🗓️" },
+    { id: "transport", label: "交通", icon: "🚆" },
+    { id: "expense", label: "記帳", icon: "💰" },
+    { id: "packing", label: "行李", icon: "🧳" }
+  ];
+
+  const DAYS = [
+    { date: "12/30", week: "三", title: "抵達名古屋 ↔ 榮商圈", stay: "名古屋錦阿克特爾酒店",
+      items: [
+        { time: "15:30–19:05", mode: "JX838", stay: "3.5小時", title: "TPE → NGO", note: "星宇航空抵達中部國際機場。" },
+        { time: "19:05–19:47", mode: "步行", stay: "42分", title: "出關與入境", note: "領取行李並前往名鐵站。" },
+        { time: "19:47–20:19", mode: "名鐵+地鐵", stay: "32分", title: "機場 → 榮站 Check-in", note: "μ-SKY 至金山轉名城線（¥1,440 + ¥210）。" },
+        { time: "20:20–21:30", mode: "步行", stay: "70分", title: "放行李 & 晚餐：黑豚屋 / HAERA榮", note: "味噌豬排，留意末班點餐時間。" }
+      ]
+    },
+    { date: "12/31", week: "四", title: "Alpen → PARCO → 大須/駿河屋", stay: "名古屋錦阿克特爾酒店",
+      items: [
+        { time: "09:30–12:00", mode: "步行", stay: "2.5小時", title: "飯店出發 → Alpen NAGOYA", note: "除夕營業時間留意是否提早打烊。" },
+        { time: "12:00–15:00", mode: "步行", stay: "3小時", title: "午餐 & 名古屋 PARCO", note: "東館角色/動漫店鋪可優先逛。" },
+        { time: "15:20–18:30", mode: "步行", stay: "3小時", title: "大須商店街 & 駿河屋大須本館", note: "建議 17:30 前完成主要尋寶，再回飯店。" }
+      ]
+    },
+    { date: "1/1", week: "五", title: "換飯店 ↔ 伊奴神社 / mozo", stay: "Via Inn",
+      items: [
+        { time: "09:00–10:00", mode: "步行", stay: "1小時", title: "Hotel Actel 退房並寄放行李", note: "可確認寄放至下午再取。" },
+        { time: "10:00–13:30", mode: "地鐵", stay: "3.5小時", title: "mozo Wonder City 購物與午餐", note: "元旦商場人潮多，留意縮短營業時間。" },
+        { time: "13:30–16:00", mode: "地鐵+步行", stay: "2.5小時", title: "伊奴神社 & AEON TOWN 名西", note: "狗狗石像拍照與周邊逛逛。" },
+        { time: "17:00–18:00", mode: "地鐵", stay: "1小時", title: "取行李 → Via Inn 入住 & 晚餐", note: "正式轉移至名古屋車站住宿。" }
+      ]
+    },
+    { date: "1/2", week: "六", title: "長島 Outlet + 名花之里（Pass Day 1）", stay: "Via Inn",
+      items: [
+        { time: "08:30–10:00", mode: "直達巴士", stay: "90分", title: "名鐵巴士中心 4F 22號 → 長島溫泉", note: "車程約 50–55 分鐘（參考 ¥1,400）。" },
+        { time: "10:00–15:15", mode: "步行", stay: "5小時", title: "爵士之夢長島 Outlet 購物與午餐", note: "搶新年折扣與整理戰利品。" },
+        { time: "15:15–20:00", mode: "巴士", stay: "4.5小時", title: "長島溫泉 → 名花之里點燈", note: "看庭園與冬季燈海，依當日時刻表返程。" }
+      ]
+    },
+    { date: "1/3", week: "日", title: "御在所樹冰 + 湯之山溫泉（Pass Day 2）", stay: "Via Inn",
+      items: [
+        { time: "08:30–09:45", mode: "近鐵+巴士", stay: "75分", title: "名古屋 → 湯之山溫泉 → 御在所纜車", note: "四日市轉湯之山線，再轉三重交通巴士。" },
+        { time: "10:00–12:30", mode: "纜車", stay: "2.5小時", title: "御在所纜車樹冰", note: "冬季纜車末班下山留意天氣與時間。" },
+        { time: "13:00–16:00", mode: "巴士", stay: "3小時", title: "AQUAIGNIS 片岡溫泉 & 甜點", note: "泡湯＋午餐／法式蛋糕。" },
+        { time: "16:38–17:35", mode: "近鐵", stay: "57分", title: "返回近鐵名古屋站", note: "晚餐於名驛周邊解決。" }
+      ]
+    },
+    { date: "1/4", week: "一", title: "四日市散策（Pass Day 3）", stay: "Via Inn",
+      items: [
+        { time: "09:00–10:45", mode: "近鐵+步行", stay: "105分", title: "名古屋 → 近鐵四日市 → 諏訪神社/公園", note: "悠閒散步四日市市區。" },
+        { time: "11:15–12:30", mode: "步行", stay: "75分", title: "隆座午餐：山かけとんてき", note: "招牌厚切豬排。" },
+        { time: "13:30–16:00", mode: "步行/巴士", stay: "2.5小時", title: "Suwa Salon 甜點 & うみてらす14", note: "四日市港展望台看景，17:00 後回名古屋。" }
+      ]
+    },
+    { date: "1/5", week: "二", title: "伊勢神宮 & 托福橫丁（Pass Day 4）", stay: "Via Inn",
+      items: [
+        { time: "07:40–09:25", mode: "近鐵+步行", stay: "105分", title: "名古屋 → 伊勢市 → 外宮", note: "依 2027 班次調整急行或特急。" },
+        { time: "10:45–16:30", mode: "巴士+步行", stay: "5.7小時", title: "內宮 → おはらい町 & 托福橫丁", note: "赤福、海鮮小吃與伴手禮，視體力決定是否去鳥羽。" }
+      ]
+    },
+    { date: "1/6", week: "三", title: "鳥羽海景海鮮 → 橫山展望台（Pass Day 5）", stay: "Via Inn",
+      items: [
+        { time: "07:30–12:30", mode: "近鐵特急+步行", stay: "5小時", title: "名古屋 → 鳥羽散策 & 海鮮午餐", note: "鳥羽灣、一番街與海鮮丼。" },
+        { time: "12:30–16:00", mode: "近鐵+計程車", stay: "3.5小時", title: "鳥羽 → 鵜方 → 橫山展望台", note: "俯瞰英虞灣後搭計程車回鵜方。" },
+        { time: "16:00–18:10", mode: "近鐵特急", stay: "2.1小時", title: "鵜方 → 名古屋", note: "回名驛輕鬆吃晚餐。" }
+      ]
+    },
+    { date: "1/7", week: "四", title: "國寶犬山城 & 犬山城下町", stay: "Via Inn",
+      items: [
+        { time: "09:00–12:00", mode: "名鐵+步行", stay: "3小時", title: "名古屋 → 犬山遊園 → 犬山城", note: "建議搭配犬山城下町套票。" },
+        { time: "12:30–16:30", mode: "步行+名鐵", stay: "4小時", title: "城下町午餐/小吃 → 犬山站回名古屋", note: "18:00–20:00 まるや本店鰻魚飯。" }
+      ]
+    },
+    { date: "1/8", week: "五", title: "清洲城 + 名古屋西側景點", stay: "Via Inn",
+      items: [
+        { time: "08:30–12:30", mode: "JR+步行", stay: "4小時", title: "清洲城、五條川 & 清洲公園", note: "上午先走古蹟與午餐。" },
+        { time: "13:00–17:00", mode: "步行/地鐵", stay: "4小時", title: "豐田產業技術紀念館 & 則武之森", note: "備選：名古屋市科學館。" },
+        { time: "17:00–20:00", mode: "步行", stay: "3小時", title: "AEON MALL Nagoya Noritake Garden", note: "晚餐與購物。" }
+      ]
+    },
+    { date: "1/9", week: "六", title: "大須觀音參拜 ↔ 大須商店街", stay: "Via Inn",
+      items: [
+        { time: "10:00–12:00", mode: "地鐵", stay: "2小時", title: "大須觀音參拜", note: "大須觀音站下車步行可達。" },
+        { time: "12:00–17:00", mode: "步行", stay: "5小時", title: "大須商店街小吃漫步 & 逛街", note: "炸雞、甜點、二手/雜貨尋寶。" },
+        { time: "18:00–20:30", mode: "地鐵/步行", stay: "2.5小時", title: "名驛/大須晚餐 & 打包行李", note: "為隔天退房做準備。" }
+      ]
+    },
+    { date: "1/10", week: "日", title: "常滑陶瓷街 + 中部機場返台", stay: "溫暖的家",
+      items: [
+        { time: "08:30–09:30", mode: "名鐵", stay: "1小時", title: "名古屋退房 → 中部機場寄放行李", note: "輕裝出發最省力。" },
+        { time: "10:00–14:30", mode: "名鐵", stay: "4.5小時", title: "常滑陶瓷器散步道、招財貓街 & 海鮮午餐", note: "14:30–15:00 返回機場。" },
+        { time: "15:00–22:15", mode: "JX839", stay: "-", title: "報到退稅 → 19:40 起飛返台", note: "22:15 抵達 TPE。" }
+      ]
+    }
+  ];
+
+  let activeTab = "flight", activeDay = 0;
+  let expenses = JSON.parse(localStorage.getItem("nagoya_ios_expenses_v2") || "[]");
+  let packing = JSON.parse(localStorage.getItem("nagoya_ios_packing_v2") || "null") || [
+    { id: 1, text: "護照（效期 6 個月以上）", cat: "證件與金融", done: false },
+    { id: 2, text: "日幣現金 + 信用卡", cat: "證件與金融", done: false },
+    { id: 3, text: "發熱衣 / 羽絨外套 / 圍巾手套", cat: "衣物與保暖", done: false },
+    { id: 4, text: "暖暖包 & 小毛巾（足湯用）", cat: "衣物與保暖", done: false },
+    { id: 5, text: "行動電源 & 充電線", cat: "3C 與充電", done: false },
+    { id: 6, text: "eSIM / 漫遊網路", cat: "3C 與充電", done: false },
+    { id: 7, text: "個人常備藥 & 腸胃藥", cat: "藥品與日用品", done: false }
+  ];
+
+  function saveState() {
+    localStorage.setItem("nagoya_ios_expenses_v2", JSON.stringify(expenses));
+    localStorage.setItem("nagoya_ios_packing_v2", JSON.stringify(packing));
+  }
+
+  function renderNav() {
+    document.getElementById("mobileNav").innerHTML = TABS.map(t =>
+      `<button class="${activeTab===t.id?'active':''}" onclick="switchTab('${t.id}')">
+        <span class="icon">${t.icon}</span><span>${t.label}</span>
+      </button>`
+    ).join("");
+  }
+
+  function switchTab(id) {
+    activeTab = id;
+    document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+    document.getElementById("page-" + id).classList.add("active");
+    renderNav();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function renderSchedule() {
+    document.getElementById("dayPills").innerHTML = DAYS.map((d, i) =>
+      `<div class="day-pill ${i===activeDay?'active':''}" onclick="activeDay=${i};renderSchedule()">
+        <div class="d">${d.date}</div><div class="w">(${d.week})</div>
+      </div>`
+    ).join("");
+    const cur = DAYS[activeDay];
+    document.getElementById("dayDetail").innerHTML = `
+      <h2>Day ${activeDay+1}（${cur.date} ${cur.week}）｜${cur.title}</h2>
+      <p style="margin:0 0 12px;"><span class="badge ok">🏨 ${cur.stay}</span></p>
+      ${cur.items.map(it => `
+        <div class="timeline-item">
+          <div class="timeline-time">${it.time} <span class="badge">${it.mode}</span> <span class="badge warn">${it.stay}</span></div>
+          <div class="timeline-title">${it.title}</div>
+          <div class="timeline-meta">${it.note}</div>
+        </div>
+      `).join("")}
+    `;
+  }
+
+  document.getElementById("expenseForm").addEventListener("submit", e => {
+    e.preventDefault();
+    expenses.push({
+      id: Date.now(),
+      date: document.getElementById("expDate").value,
+      item: document.getElementById("expItem").value.trim(),
+      cat: document.getElementById("expCat").value,
+      amt: parseFloat(document.getElementById("expAmt").value) || 0,
+      cur: document.getElementById("expCur").value
+    });
+    document.getElementById("expItem").value = "";
+    document.getElementById("expAmt").value = "";
+    saveState();
+    renderExpenses();
+  });
+
+  function deleteExpense(id) {
+    expenses = expenses.filter(x => x.id !== id);
+    saveState();
+    renderExpenses();
+  }
+
+  function renderExpenses() {
+    const rate = parseFloat(document.getElementById("rateInput").value) || 0.21;
+    let totalJPY = 0, totalTWD = 0;
+    expenses.forEach(x => {
+      if (x.cur === "JPY") { totalJPY += x.amt; totalTWD += x.amt * rate; }
+      else totalTWD += x.amt;
+    });
+    document.getElementById("expenseSummary").innerHTML = `
+      <div class="stat"><div class="label">日幣合計</div><div class="val">¥${Math.round(totalJPY).toLocaleString()}</div></div>
+      <div class="stat"><div class="label">折合台幣總計</div><div class="val">NT$${Math.round(totalTWD).toLocaleString()}</div></div>
+    `;
+    const body = document.getElementById("expenseBody");
+    if (!expenses.length) {
+      body.innerHTML = `<tr><td colspan="4" style="text-align:center;color:var(--muted);">尚無花費紀錄</td></tr>`;
+      return;
+    }
+    body.innerHTML = expenses.map(x => `
+      <tr>
+        <td>${x.date.slice(5)}</td>
+        <td>${x.item}<br><span class="badge">${x.cat}</span></td>
+        <td><strong>${x.cur==="JPY"?"¥":"NT$"}${x.amt.toLocaleString()}</strong></td>
+        <td><button class="btn btn-sm btn-danger" onclick="deleteExpense(${x.id})">刪</button></td>
+      </tr>
+    `).join("");
+  }
+
+  document.getElementById("packingForm").addEventListener("submit", e => {
+    e.preventDefault();
+    packing.push({
+      id: Date.now(),
+      text: document.getElementById("packText").value.trim(),
+      cat: document.getElementById("packCat").value,
+      done: false
+    });
+    document.getElementById("packText").value = "";
+    saveState();
+    renderPacking();
+  });
+
+  function togglePack(id) {
+    packing = packing.map(p => p.id === id ? { ...p, done: !p.done } : p);
+    saveState();
+    renderPacking();
+  }
+
+  function deletePack(id) {
+    packing = packing.filter(p => p.id !== id);
+    saveState();
+    renderPacking();
+  }
+
+  function renderPacking() {
+    const done = packing.filter(p => p.done).length;
+    document.getElementById("packingList").innerHTML =
+      `<p style="font-size:0.84rem;color:var(--muted);margin:6px 0;">已完成 <strong>${done} / ${packing.length}</strong> 項</p>` +
+      packing.map(p => `
+        <div class="check-item ${p.done?'done':''}">
+          <label>
+            <input type="checkbox" ${p.done?'checked':''} onchange="togglePack(${p.id})" />
+            <span>${p.text} <small class="badge">${p.cat}</small></span>
+          </label>
+          <button class="btn btn-sm btn-danger" onclick="deletePack(${p.id})">刪</button>
+        </div>
+      `).join("");
+  }
+
+  renderNav();
+  renderSchedule();
+  renderExpenses();
+  renderPacking();
+    </script>
+</body>
+</html>
