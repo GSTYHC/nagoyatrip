@@ -230,12 +230,16 @@
             font-weight: 800;
             font-size: 0.85rem;
             color: var(--primary-dark);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 5px;
         }
 
         .timeline-title {
             font-weight: 700;
             font-size: 0.96rem;
-            margin: 3px 0 4px;
+            margin: 4px 0 3px;
         }
 
         .timeline-meta {
@@ -292,32 +296,6 @@
             background: var(--danger);
             border-color: #b43c3c;
         }
-
-        .summary-boxes {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-            margin-bottom: 14px;
-        }
-
-        .stat {
-            background: #f5faff;
-            border: 2px solid var(--border);
-            border-radius: 14px;
-            padding: 10px 12px;
-        }
-
-            .stat .label {
-                font-size: 0.75rem;
-                color: var(--muted);
-            }
-
-            .stat .val {
-                font-size: 1.12rem;
-                font-weight: 800;
-                color: var(--primary-dark);
-                margin-top: 2px;
-            }
 
         .table-wrap {
             overflow-x: auto;
@@ -390,13 +368,13 @@
                 background: none;
                 border: none;
                 color: var(--muted);
-                font-size: 0.7rem;
+                font-size: 0.72rem;
                 font-weight: 700;
                 display: flex;
                 flex-direction: column;
                 align-items: center;
                 gap: 2px;
-                padding: 2px 6px;
+                padding: 2px 10px;
                 cursor: pointer;
             }
 
@@ -423,7 +401,8 @@
                 🧳 <strong>行李提醒：</strong>1/1 退房可請飯店寄放至下午；1/10 建議先至中部機場寄放再輕裝逛常滑。
                 <div class="jp-box">
                     <strong>退房寄放行李日文：</strong><br>
-                    チェックアウトした後、今日の午後まで荷物を預かっていただくことはできますか？
+                    チェックアウトした後、今日の午後まで荷物を預かっていただくことはできますか？<br>
+                    （Check-out 後，可以麻煩你們幫我寄放行李到今天下午嗎？）
                 </div>
             </div>
             <div class="card">
@@ -456,7 +435,7 @@
             <div class="card" id="dayDetail"></div>
         </section>
 
-        <!-- Page 3: 交通票券（詳細版） -->
+        <!-- Page 3: 交通票券 -->
         <section id="page-transport" class="page">
             <div class="card">
                 <h2>🎫 主要票券總覽</h2>
@@ -577,48 +556,7 @@
             </div>
         </section>
 
-        <!-- Page 4: 記帳 -->
-        <section id="page-expense" class="page">
-            <div class="card">
-                <h2>💰 新增花費（本機自動儲存）</h2>
-                <form class="stack-form" id="expenseForm">
-                    <input type="date" id="expDate" value="2026-12-30" required />
-                    <select id="expCat">
-                        <option>餐飲</option>
-                        <option>交通</option>
-                        <option>住宿</option>
-                        <option>門票</option>
-                        <option>伴手禮</option>
-                        <option>購物</option>
-                        <option>其他</option>
-                    </select>
-                    <input type="text" id="expItem" class="full" placeholder="項目（如：黑豚屋晚餐）" required />
-                    <input type="number" id="expAmt" placeholder="金額" min="0" step="any" required />
-                    <select id="expCur">
-                        <option value="JPY">JPY (¥)</option>
-                        <option value="TWD">TWD (NT$)</option>
-                    </select>
-                    <button type="submit" class="btn full">➕ 新增這筆花費</button>
-                </form>
-                <div style="font-size:0.82rem; color:var(--muted); display:flex; align-items:center; gap:6px;">
-                    <span>匯率：1 JPY =</span>
-                    <input type="number" id="rateInput" value="0.21" step="0.005" style="width:74px; padding:4px 8px; font-size:0.85rem;" onchange="renderExpenses()" />
-                    <span>TWD</span>
-                </div>
-            </div>
-            <div class="summary-boxes" id="expenseSummary"></div>
-            <div class="card">
-                <h2>🧾 花費明細</h2>
-                <div class="table-wrap">
-                    <table>
-                        <thead><tr><th>日期</th><th>項目</th><th>金額</th><th></th></tr></thead>
-                        <tbody id="expenseBody"></tbody>
-                    </table>
-                </div>
-            </div>
-        </section>
-
-        <!-- Page 5: 行李清單 -->
+        <!-- Page 4: 行李清單 -->
         <section id="page-packing" class="page">
             <div class="card">
                 <h2>🧳 行李準備清單</h2>
@@ -641,247 +579,270 @@
     <nav class="bottom-nav" id="mobileNav"></nav>
 
     <script>
-  const TABS = [
-    { id: "flight", label: "航班住宿", icon: "✈️" },
-    { id: "schedule", label: "行程", icon: "🗓️" },
-    { id: "transport", label: "交通", icon: "🚆" },
-    { id: "expense", label: "記帳", icon: "💰" },
-    { id: "packing", label: "行李", icon: "🧳" }
-  ];
+        const TABS = [
+            { id: "flight", label: "航班住宿", icon: "✈️" },
+            { id: "schedule", label: "行程", icon: "🗓️" },
+            { id: "transport", label: "交通", icon: "🚆" },
+            { id: "packing", label: "行李", icon: "🧳" }
+        ];
 
-  const DAYS = [
-    { date: "12/30", week: "三", title: "抵達名古屋 ↔ 榮商圈", stay: "名古屋錦阿克特爾酒店",
-      items: [
-        { time: "15:30–19:05", mode: "JX838", stay: "3.5小時", title: "TPE → NGO", note: "星宇航空抵達中部國際機場。" },
-        { time: "19:05–19:47", mode: "步行", stay: "42分", title: "出關與入境", note: "領取行李並前往名鐵站。" },
-        { time: "19:47–20:19", mode: "名鐵+地鐵", stay: "32分", title: "機場 → 榮站 Check-in", note: "μ-SKY 至金山轉名城線（¥1,440 + ¥210）。" },
-        { time: "20:20–21:30", mode: "步行", stay: "70分", title: "放行李 & 晚餐：黑豚屋 / HAERA榮", note: "味噌豬排，留意末班點餐時間。" }
-      ]
-    },
-    { date: "12/31", week: "四", title: "Alpen → PARCO → 大須/駿河屋", stay: "名古屋錦阿克特爾酒店",
-      items: [
-        { time: "09:30–12:00", mode: "步行", stay: "2.5小時", title: "飯店出發 → Alpen NAGOYA", note: "除夕營業時間留意是否提早打烊。" },
-        { time: "12:00–15:00", mode: "步行", stay: "3小時", title: "午餐 & 名古屋 PARCO", note: "東館角色/動漫店鋪可優先逛。" },
-        { time: "15:20–18:30", mode: "步行", stay: "3小時", title: "大須商店街 & 駿河屋大須本館", note: "建議 17:30 前完成主要尋寶，再回飯店。" }
-      ]
-    },
-    { date: "1/1", week: "五", title: "換飯店 ↔ 伊奴神社 / mozo", stay: "Via Inn",
-      items: [
-        { time: "09:00–10:00", mode: "步行", stay: "1小時", title: "Hotel Actel 退房並寄放行李", note: "可確認寄放至下午再取。" },
-        { time: "10:00–13:30", mode: "地鐵", stay: "3.5小時", title: "mozo Wonder City 購物與午餐", note: "元旦商場人潮多，留意縮短營業時間。" },
-        { time: "13:30–16:00", mode: "地鐵+步行", stay: "2.5小時", title: "伊奴神社 & AEON TOWN 名西", note: "狗狗石像拍照與周邊逛逛。" },
-        { time: "17:00–18:00", mode: "地鐵", stay: "1小時", title: "取行李 → Via Inn 入住 & 晚餐", note: "正式轉移至名古屋車站住宿。" }
-      ]
-    },
-    { date: "1/2", week: "六", title: "長島 Outlet + 名花之里（Pass Day 1）", stay: "Via Inn",
-      items: [
-        { time: "08:30–10:00", mode: "直達巴士", stay: "90分", title: "名鐵巴士中心 4F 22號 → 長島溫泉", note: "車程約 50–55 分鐘（參考 ¥1,400）。" },
-        { time: "10:00–15:15", mode: "步行", stay: "5小時", title: "爵士之夢長島 Outlet 購物與午餐", note: "搶新年折扣與整理戰利品。" },
-        { time: "15:15–20:00", mode: "巴士", stay: "4.5小時", title: "長島溫泉 → 名花之里點燈", note: "看庭園與冬季燈海，依當日時刻表返程。" }
-      ]
-    },
-    { date: "1/3", week: "日", title: "御在所樹冰 + 湯之山溫泉（Pass Day 2）", stay: "Via Inn",
-      items: [
-        { time: "08:30–09:45", mode: "近鐵+巴士", stay: "75分", title: "名古屋 → 湯之山溫泉 → 御在所纜車", note: "四日市轉湯之山線，再轉三重交通巴士。" },
-        { time: "10:00–12:30", mode: "纜車", stay: "2.5小時", title: "御在所纜車樹冰", note: "冬季纜車末班下山留意天氣與時間。" },
-        { time: "13:00–16:00", mode: "巴士", stay: "3小時", title: "AQUAIGNIS 片岡溫泉 & 甜點", note: "泡湯＋午餐／法式蛋糕。" },
-        { time: "16:38–17:35", mode: "近鐵", stay: "57分", title: "返回近鐵名古屋站", note: "晚餐於名驛周邊解決。" }
-      ]
-    },
-    { date: "1/4", week: "一", title: "四日市散策（Pass Day 3）", stay: "Via Inn",
-      items: [
-        { time: "09:00–10:45", mode: "近鐵+步行", stay: "105分", title: "名古屋 → 近鐵四日市 → 諏訪神社/公園", note: "悠閒散步四日市市區。" },
-        { time: "11:15–12:30", mode: "步行", stay: "75分", title: "隆座午餐：山かけとんてき", note: "招牌厚切豬排。" },
-        { time: "13:30–16:00", mode: "步行/巴士", stay: "2.5小時", title: "Suwa Salon 甜點 & うみてらす14", note: "四日市港展望台看景，17:00 後回名古屋。" }
-      ]
-    },
-    { date: "1/5", week: "二", title: "伊勢神宮 & 托福橫丁（Pass Day 4）", stay: "Via Inn",
-      items: [
-        { time: "07:40–09:25", mode: "近鐵+步行", stay: "105分", title: "名古屋 → 伊勢市 → 外宮", note: "依 2027 班次調整急行或特急。" },
-        { time: "10:45–16:30", mode: "巴士+步行", stay: "5.7小時", title: "內宮 → おはらい町 & 托福橫丁", note: "赤福、海鮮小吃與伴手禮，視體力決定是否去鳥羽。" }
-      ]
-    },
-    { date: "1/6", week: "三", title: "鳥羽海景海鮮 → 橫山展望台（Pass Day 5）", stay: "Via Inn",
-      items: [
-        { time: "07:30–12:30", mode: "近鐵特急+步行", stay: "5小時", title: "名古屋 → 鳥羽散策 & 海鮮午餐", note: "鳥羽灣、一番街與海鮮丼。" },
-        { time: "12:30–16:00", mode: "近鐵+計程車", stay: "3.5小時", title: "鳥羽 → 鵜方 → 橫山展望台", note: "俯瞰英虞灣後搭計程車回鵜方。" },
-        { time: "16:00–18:10", mode: "近鐵特急", stay: "2.1小時", title: "鵜方 → 名古屋", note: "回名驛輕鬆吃晚餐。" }
-      ]
-    },
-    { date: "1/7", week: "四", title: "國寶犬山城 & 犬山城下町", stay: "Via Inn",
-      items: [
-        { time: "09:00–12:00", mode: "名鐵+步行", stay: "3小時", title: "名古屋 → 犬山遊園 → 犬山城", note: "建議搭配犬山城下町套票。" },
-        { time: "12:30–16:30", mode: "步行+名鐵", stay: "4小時", title: "城下町午餐/小吃 → 犬山站回名古屋", note: "18:00–20:00 まるや本店鰻魚飯。" }
-      ]
-    },
-    { date: "1/8", week: "五", title: "清洲城 + 名古屋西側景點", stay: "Via Inn",
-      items: [
-        { time: "08:30–12:30", mode: "JR+步行", stay: "4小時", title: "清洲城、五條川 & 清洲公園", note: "上午先走古蹟與午餐。" },
-        { time: "13:00–17:00", mode: "步行/地鐵", stay: "4小時", title: "豐田產業技術紀念館 & 則武之森", note: "備選：名古屋市科學館。" },
-        { time: "17:00–20:00", mode: "步行", stay: "3小時", title: "AEON MALL Nagoya Noritake Garden", note: "晚餐與購物。" }
-      ]
-    },
-    { date: "1/9", week: "六", title: "大須觀音參拜 ↔ 大須商店街", stay: "Via Inn",
-      items: [
-        { time: "10:00–12:00", mode: "地鐵", stay: "2小時", title: "大須觀音參拜", note: "大須觀音站下車步行可達。" },
-        { time: "12:00–17:00", mode: "步行", stay: "5小時", title: "大須商店街小吃漫步 & 逛街", note: "炸雞、甜點、二手/雜貨尋寶。" },
-        { time: "18:00–20:30", mode: "地鐵/步行", stay: "2.5小時", title: "名驛/大須晚餐 & 打包行李", note: "為隔天退房做準備。" }
-      ]
-    },
-    { date: "1/10", week: "日", title: "常滑陶瓷街 + 中部機場返台", stay: "溫暖的家",
-      items: [
-        { time: "08:30–09:30", mode: "名鐵", stay: "1小時", title: "名古屋退房 → 中部機場寄放行李", note: "輕裝出發最省力。" },
-        { time: "10:00–14:30", mode: "名鐵", stay: "4.5小時", title: "常滑陶瓷器散步道、招財貓街 & 海鮮午餐", note: "14:30–15:00 返回機場。" },
-        { time: "15:00–22:15", mode: "JX839", stay: "-", title: "報到退稅 → 19:40 起飛返台", note: "22:15 抵達 TPE。" }
-      ]
-    }
-  ];
+        const DAYS = [
+            {
+                date: "12/30", week: "三", title: "抵達名古屋", stay: "名古屋錦阿克特爾酒店",
+                items: [
+                    { time: "15:30–19:05", mode: "飛機", stay: "3h35m", title: "TPE 前往 NGO", note: "星宇航空 JX838。" },
+                    { time: "19:05–19:47", mode: "機場", stay: "42分", title: "出關", note: "辦理入境手續與領取行李。" },
+                    { time: "19:47–20:19", mode: "名鐵+地鐵", stay: "32分", title: "抵達名古屋 ↔ 飯店 Check-in", note: "中部國際機場搭名鐵 μ-SKY 特急至「金山站」（24 分鐘），轉地鐵名城線至「榮站」（8 分鐘）。刷 IC 卡（名鐵 ¥1,440 + 地鐵 ¥210）。" },
+                    { time: "20:19–20:45", mode: "飯店", stay: "26分", title: "休息與移動", note: "榮飯店進房放行李、稍作休息。（已修正原檔時間重疊）" },
+                    { time: "20:45–21:45", mode: "步行", stay: "1小時", title: "🍴 晚餐：黑豚屋 或 HAERA榮", note: "味噌豬排（請留意 21:00 後末班點餐時間）。" }
+                ]
+            },
+            {
+                date: "12/31", week: "四", title: "市區 shopping（Alpen → PARCO → 大須/駿河屋）", stay: "名古屋錦阿克特爾酒店",
+                items: [
+                    { time: "09:30–10:00", mode: "步行", stay: "—", title: "飯店出發、散步前往 Alpen", note: "今日基本上全程步行即可完成，不需買地鐵一日券。" },
+                    { time: "10:00–12:00", mode: "逛街", stay: "2小時", title: "Alpen NAGOYA", note: "多樓層運動用品店，戶外與露營可多留時間逛 4～5 樓。除夕可能提早打烊。" },
+                    { time: "12:00–12:45", mode: "用餐", stay: "45分", title: "午餐", note: "於榮商圈周邊用餐。" },
+                    { time: "12:45–15:00", mode: "逛街", stay: "2h15m", title: "名古屋 PARCO", note: "動漫、角色周邊優先看東館 Pokémon Center、Kiddy Land、Animate 等店。除夕營業時間會另行公告。" },
+                    { time: "15:00–15:20", mode: "步行", stay: "—", title: "步行前往大須商店街", note: "從 PARCO 散步過去。" },
+                    { time: "15:20–15:50", mode: "步行", stay: "30分", title: "大須商店街周邊逛逛", note: "先簡單走走。" },
+                    { time: "15:50–17:30", mode: "逛街", stay: "1h40m", title: "駿河屋 名古屋大須本館", note: "3～5 樓二手動漫周邊、遊戲／書籍影音、模型與公仔挖寶。建議 17:30 前完成主要購物。" },
+                    { time: "17:30–18:30", mode: "步行", stay: "1小時", title: "大須商店街自由逛、吃小吃", note: "除夕部分店家可能提早結束營業，晚上回榮吃飯前先確認餐廳是否營業。" },
+                    { time: "18:30–19:00", mode: "步行/地鐵", stay: "—", title: "步行或搭地鐵回飯店", note: "返回名古屋錦阿克特爾酒店。" }
+                ]
+            },
+            {
+                date: "1/1", week: "五", title: "換飯店 ↔ 伊奴神社", stay: "Via Inn",
+                items: [
+                    { time: "09:00–10:00", mode: "飯店", stay: "1小時", title: "Hotel Actel 退房、寄放行李", note: "詢問櫃檯寄放到今天下午（日文句型見「航班住宿」頁）。" },
+                    { time: "10:00–10:40", mode: "地鐵", stay: "交通", title: "前往 mozo Wonder City", note: "搭地鐵鶴舞線至「上小田井站」。" },
+                    { time: "10:40–13:30", mode: "逛街", stay: "2h50m", title: "mozo 購物、午餐", note: "大型綜合購物中心。" },
+                    { time: "13:30–14:00", mode: "地鐵", stay: "交通", title: "前往伊奴神社", note: "搭地鐵至「庄內通站」步行前往。" },
+                    { time: "14:00–15:00", mode: "參拜", stay: "1小時", title: "伊奴神社參拜、狗狗石像拍照", note: "祈求安產、家內安全與健康。" },
+                    { time: "15:00–16:00", mode: "逛街", stay: "1小時", title: "AEON TOWN 名西或周邊逛逛", note: "就在庄內通站旁，可逛超市補貨。" },
+                    { time: "16:00–17:00", mode: "地鐵", stay: "交通", title: "返回 Hotel Actel", note: "回去領取寄放行李。" },
+                    { time: "17:00–17:30", mode: "地鐵", stay: "—", title: "取行李、前往名古屋站", note: "搭地鐵東山線至名古屋站。" },
+                    { time: "17:30 之後", mode: "飯店", stay: "—", title: "Via Inn 入住、晚餐", note: "正式轉移至名古屋車站旁住宿。" }
+                ]
+            },
+            {
+                date: "1/2", week: "六", title: "長島 Outlet 新年首賣 ＋ 名花之里（Pass Day 1）", stay: "Via Inn",
+                items: [
+                    { time: "08:30–09:00", mode: "步行", stay: "30分", title: "抵達名鐵巴士中心", note: "3 樓購票或確認 IC 卡，前往 4 樓 22 號乘車處。" },
+                    { time: "09:00–10:00", mode: "直達巴士", stay: "50–55分", title: "直達長島溫泉（Outlet）", note: "名鐵／三重交通直達巴士，成人單程 ¥1,400（不含在五日券內）。" },
+                    { time: "10:00–12:30", mode: "逛街", stay: "2.5小時", title: "Jazz Dream Nagashima Outlet", note: "先逛主要想買的品牌與搶新年首賣。" },
+                    { time: "12:30–13:15", mode: "用餐", stay: "45分", title: "午餐", note: "於 Outlet 內用餐。" },
+                    { time: "13:15–15:15", mode: "逛街", stay: "2小時", title: "Outlet 繼續購物", note: "預留結帳、整理戰利品時間。" },
+                    { time: "15:15–16:00", mode: "巴士", stay: "45分", title: "長島溫泉 → 名花之里", note: "三重交通巴士（¥550，不含在五日券內）。出發前核對週六實際班次。" },
+                    { time: "16:00–17:00", mode: "步行", stay: "1小時", title: "名花之里白天園區", note: "趁天亮先逛庭園。" },
+                    { time: "17:00–19:30", mode: "步行", stay: "2.5小時", title: "冬季點燈", note: "主要燈海、光之隧道。" },
+                    { time: "19:30–20:00", mode: "用餐", stay: "30分", title: "晚餐、伴手禮", note: "不用急著離園。" },
+                    { time: "20:00–20:30", mode: "巴士", stay: "30分", title: "名花之里 → 近鐵長島站", note: "點燈期間直達巴士 ¥250（PLUS 版含，普通版刷 IC 卡）。" },
+                    { time: "20:30–21:00", mode: "近鐵", stay: "30分", title: "近鐵長島 → 近鐵名古屋", note: "五日券涵蓋，返回 Via Inn。" }
+                ]
+            },
+            {
+                date: "1/3", week: "日", title: "御在所纜車樹冰 ↔ 湯之山溫泉（Pass Day 2）", stay: "Via Inn",
+                items: [
+                    { time: "08:30–09:30", mode: "近鐵", stay: "60分", title: "名古屋 → 近鐵湯之山溫泉站", note: "搭近鐵急行至四日市（35 分），轉湯之山線（25 分）。使用近鐵 Pass 免特急券。" },
+                    { time: "09:35–09:45", mode: "巴士", stay: "10分", title: "湯之山溫泉站 → 御在所纜車前", note: "三重交通巴士，刷 IC 卡（¥360，PLUS 版才含巴士）。" },
+                    { time: "10:00–12:30", mode: "纜車", stay: "2.5小時", title: "🚡 御在所纜車樹冰", note: "門票原價 ¥2,600，出示近鐵 Pass 享 7 折約 ¥1,800–1,820。冬季最後上山 16:00、最後下山 16:20，山頂很冷請注意防風保暖。" },
+                    { time: "12:40–12:55", mode: "巴士", stay: "15分", title: "纜車站 → AQUAIGNIS", note: "三重交通巴士，刷 IC 卡（¥500）。" },
+                    { time: "13:00–16:00", mode: "泡湯/用餐", stay: "3小時", title: "♨️ AQUAIGNIS 泡湯與甜點", note: "片岡溫泉源泉掛流（平日 ¥600／假日 ¥800）。午餐享用義式或日式定食，下午茶品嚐辻口博啟 Confiture H 法式蛋糕。" },
+                    { time: "16:20–16:28", mode: "巴士", stay: "8分", title: "AQUAIGNIS → 近鐵湯之山溫泉站", note: "三重交通巴士，刷 IC 卡（¥200）。" },
+                    { time: "16:38–17:35", mode: "近鐵", stay: "57分", title: "近鐵湯之山溫泉 → 近鐵名古屋", note: "經四日市轉乘，使用近鐵 Pass。" },
+                    { time: "18:00–20:00", mode: "用餐", stay: "2小時", title: "🍴 晚餐：名驛周邊美食", note: "返回名古屋車站享用海鮮丼或炸雞翅。" }
+                ]
+            },
+            {
+                date: "1/4", week: "一", title: "四日市散策（Pass Day 3）", stay: "Via Inn",
+                items: [
+                    { time: "09:00–10:00", mode: "近鐵", stay: "1小時", title: "名古屋 → 近鐵四日市", note: "使用近鐵 Pass（已移除誤貼的松阪牛雙城行程）。" },
+                    { time: "10:00–10:45", mode: "步行", stay: "45分", title: "諏訪神社、諏訪公園", note: "參拜與公園散步。" },
+                    { time: "10:45–11:15", mode: "步行/巴士", stay: "30分", title: "前往 Takakura（隆座）", note: "準備享用四日市名物。" },
+                    { time: "11:15–12:30", mode: "用餐", stay: "75分", title: "隆座午餐：山かけとんてき", note: "山藥泥厚切豬排定食。" },
+                    { time: "12:30–13:30", mode: "步行", stay: "1小時", title: "回四日市市區、商店街散步", note: "消化一下、輕鬆逛。" },
+                    { time: "13:30–14:15", mode: "咖啡", stay: "45分", title: "Suwa Salon 咖啡、甜點", note: "休息喝下午茶。" },
+                    { time: "14:15–15:00", mode: "巴士/電車", stay: "45分", title: "前往四日市港", note: "前往海港展望台。" },
+                    { time: "15:00–16:00", mode: "觀景", stay: "1小時", title: "うみてらす14 展望台", note: "俯瞰四日市港灣與工廠景觀。" },
+                    { time: "16:00–17:00", mode: "巴士/電車", stay: "1小時", title: "返回近鐵四日市站", note: "預留候車時間。" },
+                    { time: "17:00–18:00", mode: "近鐵", stay: "1小時", title: "搭近鐵回名古屋", note: "返回 Via Inn。" }
+                ]
+            },
+            {
+                date: "1/5", week: "二", title: "伊勢神宮參拜 ↔ 托福橫丁海鮮美食（Pass Day 4）", stay: "Via Inn",
+                items: [
+                    { time: "07:00–07:30", mode: "飯店", stay: "30分", title: "🏨 飯店早餐", note: "吃完再出發。" },
+                    { time: "07:40–09:10", mode: "近鐵急行", stay: "90分", title: "名古屋 → 伊勢市", note: "優先搭急行免特急券；依 2027 班次挑最順的一班。" },
+                    { time: "09:10–09:25", mode: "步行", stay: "15分", title: "伊勢市站 → 伊勢神宮・外宮", note: "外宮就在站附近，步行即可。" },
+                    { time: "09:25–10:30", mode: "參拜", stay: "65分", title: "⛩️ 伊勢神宮・外宮", note: "豐受大神宮，慢慢參拜。" },
+                    { time: "10:30–10:45", mode: "步行", stay: "15分", title: "回伊勢市站／巴士站", note: "不用趕。" },
+                    { time: "10:45–11:10", mode: "巴士", stay: "25分", title: "伊勢市站 → 內宮前", note: "三重交通巴士（普通版刷 IC 卡，PLUS 版含）。" },
+                    { time: "11:10–13:30", mode: "參拜", stay: "2h20m", title: "⛩️ 伊勢神宮・內宮", note: "宇治橋 → 五十鈴川 → 正宮 → 荒祭宮。" },
+                    { time: "13:30–16:00", mode: "步行", stay: "2.5小時", title: "🍡 おはらい町 ＋ おかげ横丁（托福橫丁）", note: "午餐、赤福、甜點、伴手禮，留足時間慢慢逛。" },
+                    { time: "16:00–16:30", mode: "休息", stay: "30分", title: "☕ 下午茶／最後休息", note: "看體力決定（赤福茶房等），並判斷 16:30 後選方案 A 或 B。" },
+                    { time: "16:30–18:00", mode: "近鐵", stay: "90分", title: "方案 B：直接伊勢 → 名古屋", note: "不去鳥羽非常輕鬆，約 18:00 前後回到名古屋。（若體力夠可改方案 A 去鳥羽一番街吃海鮮晚餐，19:00–20:30 回名古屋）" }
+                ]
+            },
+            {
+                date: "1/6", week: "三", title: "鳥羽海景＋海鮮 → 橫山展望台（Pass Day 5）", stay: "Via Inn",
+                items: [
+                    { time: "07:10–08:52", mode: "近鐵特急", stay: "1h42m", title: "🚄 名古屋 → 鳥羽", note: "近鐵特急（需另購特急券），參考 07:10 直達鳥羽／鵜方／賢島。" },
+                    { time: "09:00–09:30", mode: "步行", stay: "30分", title: "🌊 鳥羽灣散步", note: "鳥羽站往海側散步。" },
+                    { time: "09:30–11:30", mode: "步行", stay: "2小時", title: "🐚 鳥羽散策", note: "鳥羽一番街、鳥羽灣、鳥羽城跡／Marine Terminal 一帶。" },
+                    { time: "11:30–12:45", mode: "用餐", stay: "75分", title: "🦐 鳥羽海鮮午餐", note: "今天主角！海鮮丼、牡蠣、伊勢海老（參考 Sazanami Toba / The Kaiya / 鳥羽一番街）。" },
+                    { time: "12:45–13:10", mode: "近鐵", stay: "25分", title: "鳥羽 → 鵜方", note: "普通／急行，近鐵 Pass 涵蓋。" },
+                    { time: "13:10–13:25", mode: "計程車", stay: "15分", title: "鵜方 → 橫山展望台", note: "計程車另付（單程約 ¥1,800）。" },
+                    { time: "13:25–15:30", mode: "步行", stay: "2小時", title: "🌅 橫山展望台", note: "慢慢看英虞灣絕景、拍照、喝咖啡。" },
+                    { time: "15:30–15:50", mode: "計程車", stay: "20分", title: "橫山展望台 → 回鵜方", note: "準備搭特急回程。" },
+                    { time: "16:20–17:50", mode: "近鐵特急", stay: "1.5小時", title: "🚄 鵜方 → 近鐵名古屋", note: "不建議為趕觀光特急しまかぜ壓縮展望台時間。" },
+                    { time: "18:00 之後", mode: "用餐", stay: "—", title: "🍴 名古屋晚餐", note: "輕鬆吃，完全不用趕。" }
+                ]
+            },
+            {
+                date: "1/7", week: "四", title: "國寶犬山城登天守 ↔ 犬山城下町小吃", stay: "Via Inn",
+                items: [
+                    { time: "09:00–09:35", mode: "名鐵特急", stay: "35分", title: "名鐵名古屋 → 犬山遊園", note: "建議使用「犬山城下町套票」（大人約 ¥1,950，名鐵服務台購買）。" },
+                    { time: "09:35–10:00", mode: "步行", stay: "25分", title: "犬山遊園 → 犬山城", note: "沿木曾川散步過去。" },
+                    { time: "10:00–12:00", mode: "步行", stay: "2小時", title: "🏯 犬山城", note: "登天守閣＋拍照。" },
+                    { time: "12:00–12:30", mode: "步行", stay: "30分", title: "前往城下町", note: "往本町通方向走。" },
+                    { time: "12:30–15:30", mode: "步行", stay: "3小時", title: "🍡 犬山城下町", note: "午餐＋五平餅／糰子小吃＋伴手禮（套票含指定商店優惠券）。" },
+                    { time: "15:30–16:00", mode: "步行", stay: "30分", title: "慢慢走至犬山站", note: "往名鐵犬山站移動。" },
+                    { time: "16:00–16:30", mode: "名鐵", stay: "30分", title: "犬山 → 名古屋", note: "搭名鐵返回市區。" },
+                    { time: "17:00–18:00", mode: "自由", stay: "1小時", title: "🛍️ 名古屋自由活動", note: "可回 Via Inn 稍作休息。" },
+                    { time: "18:00–20:00", mode: "用餐", stay: "2小時", title: "🍱 名古屋鰻魚飯：まるや本店", note: "享用名古屋名物鰻魚飯三吃。" }
+                ]
+            },
+            {
+                date: "1/8", week: "五", title: "清洲城 ＋ 名古屋西側景點", stay: "Via Inn",
+                items: [
+                    { time: "08:30–09:15", mode: "JR+步行", stay: "45分", title: "名古屋站 → 清洲站 → 清洲城", note: "JR 東海道本線至清洲站，步行約 15 分鐘。" },
+                    { time: "09:15–11:00", mode: "參觀", stay: "1h45m", title: "清洲城、天守閣、五條川", note: "重建天守，館內有戰國歷史展示。" },
+                    { time: "11:00–11:30", mode: "步行", stay: "30分", title: "清洲公園、信長與濃姬雕像", note: "五條川對岸公園拍照散步。" },
+                    { time: "11:30–12:30", mode: "用餐", stay: "1小時", title: "午餐、返回車站", note: "清洲站周邊用餐並回車站。" },
+                    { time: "12:30–13:00", mode: "JR", stay: "30分", title: "清洲 → 名古屋市區", note: "返回市區。" },
+                    { time: "13:00–15:30", mode: "參觀", stay: "2.5小時", title: "豐田產業技術紀念館", note: "看紡織與汽車製造機械實際運作，成人門票 ¥1,000（09:30–17:00）。備選：名古屋市科學館。" },
+                    { time: "15:30–17:00", mode: "步行", stay: "1.5小時", title: "則武之森、陶瓷商店", note: "紅磚建築、綠地免費散步；工藝中心/博物館成人 ¥500。" },
+                    { time: "17:00 之後", mode: "逛街/用餐", stay: "—", title: "AEON MALL Nagoya Noritake Garden", note: "晚餐與購物，結束後回 Via Inn。" }
+                ]
+            },
+            {
+                date: "1/9", week: "六", title: "大須觀音參拜 ↔ 大須商店街小吃漫步", stay: "Via Inn",
+                items: [
+                    { time: "10:00–12:00", mode: "地鐵", stay: "2小時", title: "大須觀音參拜", note: "搭地鐵鶴舞線至「大須觀音站」下車步行即達（已修正原檔誤貼清洲城內容）。" },
+                    { time: "12:00–17:00", mode: "步行", stay: "5小時", title: "大須商店街小吃漫步 & 逛街", note: "炸雞、甜點、古著雜貨與伴手禮自由逛。" },
+                    { time: "17:30–20:00", mode: "地鐵/步行", stay: "2.5小時", title: "晚餐 & 返回 Via Inn 打包行李", note: "確認隔天機場寄放行李與退房時間。" }
+                ]
+            },
+            {
+                date: "1/10", week: "日", title: "常滑 ＋ 中部國際機場返台", stay: "溫暖的家",
+                items: [
+                    { time: "08:30–09:00", mode: "飯店", stay: "30分", title: "Via Inn 退房", note: "建議將行李帶到中部機場寄放後，再輕裝搭車去常滑。" },
+                    { time: "09:00–10:00", mode: "名鐵", stay: "1小時", title: "名古屋 → 中部機場寄放 → 常滑站", note: "機場與常滑僅隔 1～2 站，寄放後輕裝逛老街最順。" },
+                    { time: "10:00–12:00", mode: "步行", stay: "2小時", title: "常滑陶瓷器散步道、招財貓街", note: "拍巨大招財貓 Tokonyan、逛陶瓷小店。" },
+                    { time: "12:00–13:00", mode: "用餐", stay: "1小時", title: "常滑午餐、海鮮", note: "享用當地海鮮料理。" },
+                    { time: "13:00–14:30", mode: "步行", stay: "1.5小時", title: "常滑市區自由逛、購物", note: "AEON MALL 常滑或周邊散步。" },
+                    { time: "14:30–15:00", mode: "名鐵", stay: "30分", title: "常滑站 → 中部國際機場", note: "取回寄放行李。" },
+                    { time: "15:00–19:40", mode: "機場", stay: "4h40m", title: "機場報到、退稅、用餐、候機", note: "可逛機場 Flight of Dreams 與買蝦餅之里。" },
+                    { time: "19:40–22:15", mode: "飛機", stay: "2h35m", title: "NGO 前往 TPE（星宇 JX839）", note: "平安返抵台北桃園！" }
+                ]
+            }
+        ];
 
-  let activeTab = "flight", activeDay = 0;
-  let expenses = JSON.parse(localStorage.getItem("nagoya_ios_expenses_v2") || "[]");
-  let packing = JSON.parse(localStorage.getItem("nagoya_ios_packing_v2") || "null") || [
-    { id: 1, text: "護照（效期 6 個月以上）", cat: "證件與金融", done: false },
-    { id: 2, text: "日幣現金 + 信用卡", cat: "證件與金融", done: false },
-    { id: 3, text: "發熱衣 / 羽絨外套 / 圍巾手套", cat: "衣物與保暖", done: false },
-    { id: 4, text: "暖暖包 & 小毛巾（足湯用）", cat: "衣物與保暖", done: false },
-    { id: 5, text: "行動電源 & 充電線", cat: "3C 與充電", done: false },
-    { id: 6, text: "eSIM / 漫遊網路", cat: "3C 與充電", done: false },
-    { id: 7, text: "個人常備藥 & 腸胃藥", cat: "藥品與日用品", done: false }
-  ];
+        let activeTab = "flight", activeDay = 0;
+        let packing = JSON.parse(localStorage.getItem("nagoya_ios_packing_v3") || "null") || [
+            { id: 1, text: "護照（效期 6 個月以上）", cat: "證件與金融", done: false },
+            { id: 2, text: "日幣現金 + 信用卡", cat: "證件與金融", done: false },
+            { id: 3, text: "發熱衣 / 羽絨外套 / 圍巾手套", cat: "衣物與保暖", done: false },
+            { id: 4, text: "暖暖包 & 小毛巾（足湯用）", cat: "衣物與保暖", done: false },
+            { id: 5, text: "行動電源 & 充電線", cat: "3C 與充電", done: false },
+            { id: 6, text: "eSIM / 漫遊網路", cat: "3C 與充電", done: false },
+            { id: 7, text: "個人常備藥 & 腸胃藥", cat: "藥品與日用品", done: false }
+        ];
 
-  function saveState() {
-    localStorage.setItem("nagoya_ios_expenses_v2", JSON.stringify(expenses));
-    localStorage.setItem("nagoya_ios_packing_v2", JSON.stringify(packing));
-  }
+        function saveState() {
+            localStorage.setItem("nagoya_ios_packing_v3", JSON.stringify(packing));
+        }
 
-  function renderNav() {
-    document.getElementById("mobileNav").innerHTML = TABS.map(t =>
-      `<button class="${activeTab===t.id?'active':''}" onclick="switchTab('${t.id}')">
-        <span class="icon">${t.icon}</span><span>${t.label}</span>
-      </button>`
-    ).join("");
-  }
+        function renderNav() {
+            document.getElementById("mobileNav").innerHTML = TABS.map(t =>
+                `<button class="${activeTab === t.id ? 'active' : ''}" onclick="switchTab('${t.id}')">
+            <span class="icon">${t.icon}</span><span>${t.label}</span>
+          </button>`
+            ).join("");
+        }
 
-  function switchTab(id) {
-    activeTab = id;
-    document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
-    document.getElementById("page-" + id).classList.add("active");
-    renderNav();
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }
+        function switchTab(id) {
+            activeTab = id;
+            document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+            document.getElementById("page-" + id).classList.add("active");
+            renderNav();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
 
-  function renderSchedule() {
-    document.getElementById("dayPills").innerHTML = DAYS.map((d, i) =>
-      `<div class="day-pill ${i===activeDay?'active':''}" onclick="activeDay=${i};renderSchedule()">
-        <div class="d">${d.date}</div><div class="w">(${d.week})</div>
-      </div>`
-    ).join("");
-    const cur = DAYS[activeDay];
-    document.getElementById("dayDetail").innerHTML = `
-      <h2>Day ${activeDay+1}（${cur.date} ${cur.week}）｜${cur.title}</h2>
-      <p style="margin:0 0 12px;"><span class="badge ok">🏨 ${cur.stay}</span></p>
-      ${cur.items.map(it => `
-        <div class="timeline-item">
-          <div class="timeline-time">${it.time} <span class="badge">${it.mode}</span> <span class="badge warn">${it.stay}</span></div>
-          <div class="timeline-title">${it.title}</div>
-          <div class="timeline-meta">${it.note}</div>
-        </div>
-      `).join("")}
-    `;
-  }
+        function renderSchedule() {
+            document.getElementById("dayPills").innerHTML = DAYS.map((d, i) =>
+                `<div class="day-pill ${i === activeDay ? 'active' : ''}" onclick="activeDay=${i};renderSchedule()">
+            <div class="d">${d.date}</div><div class="w">(${d.week})</div>
+          </div>`
+            ).join("");
+            const cur = DAYS[activeDay];
+            document.getElementById("dayDetail").innerHTML = `
+          <h2>Day ${activeDay + 1}（${cur.date} ${cur.week}）｜${cur.title}</h2>
+          <p style="margin:0 0 12px;"><span class="badge ok">🏨 ${cur.stay}</span></p>
+          ${cur.items.map(it => `
+            <div class="timeline-item">
+              <div class="timeline-time">${it.time} <span class="badge">${it.mode}</span> <span class="badge warn">${it.stay}</span></div>
+              <div class="timeline-title">${it.title}</div>
+              <div class="timeline-meta">${it.note}</div>
+            </div>
+          `).join("")}
+        `;
+        }
 
-  document.getElementById("expenseForm").addEventListener("submit", e => {
-    e.preventDefault();
-    expenses.push({
-      id: Date.now(),
-      date: document.getElementById("expDate").value,
-      item: document.getElementById("expItem").value.trim(),
-      cat: document.getElementById("expCat").value,
-      amt: parseFloat(document.getElementById("expAmt").value) || 0,
-      cur: document.getElementById("expCur").value
-    });
-    document.getElementById("expItem").value = "";
-    document.getElementById("expAmt").value = "";
-    saveState();
-    renderExpenses();
-  });
+        document.getElementById("packingForm").addEventListener("submit", e => {
+            e.preventDefault();
+            packing.push({
+                id: Date.now(),
+                text: document.getElementById("packText").value.trim(),
+                cat: document.getElementById("packCat").value,
+                done: false
+            });
+            document.getElementById("packText").value = "";
+            saveState();
+            renderPacking();
+        });
 
-  function deleteExpense(id) {
-    expenses = expenses.filter(x => x.id !== id);
-    saveState();
-    renderExpenses();
-  }
+        function togglePack(id) {
+            packing = packing.map(p => p.id === id ? { ...p, done: !p.done } : p);
+            saveState();
+            renderPacking();
+        }
 
-  function renderExpenses() {
-    const rate = parseFloat(document.getElementById("rateInput").value) || 0.21;
-    let totalJPY = 0, totalTWD = 0;
-    expenses.forEach(x => {
-      if (x.cur === "JPY") { totalJPY += x.amt; totalTWD += x.amt * rate; }
-      else totalTWD += x.amt;
-    });
-    document.getElementById("expenseSummary").innerHTML = `
-      <div class="stat"><div class="label">日幣合計</div><div class="val">¥${Math.round(totalJPY).toLocaleString()}</div></div>
-      <div class="stat"><div class="label">折合台幣總計</div><div class="val">NT$${Math.round(totalTWD).toLocaleString()}</div></div>
-    `;
-    const body = document.getElementById("expenseBody");
-    if (!expenses.length) {
-      body.innerHTML = `<tr><td colspan="4" style="text-align:center;color:var(--muted);">尚無花費紀錄</td></tr>`;
-      return;
-    }
-    body.innerHTML = expenses.map(x => `
-      <tr>
-        <td>${x.date.slice(5)}</td>
-        <td>${x.item}<br><span class="badge">${x.cat}</span></td>
-        <td><strong>${x.cur==="JPY"?"¥":"NT$"}${x.amt.toLocaleString()}</strong></td>
-        <td><button class="btn btn-sm btn-danger" onclick="deleteExpense(${x.id})">刪</button></td>
-      </tr>
-    `).join("");
-  }
+        function deletePack(id) {
+            packing = packing.filter(p => p.id !== id);
+            saveState();
+            renderPacking();
+        }
 
-  document.getElementById("packingForm").addEventListener("submit", e => {
-    e.preventDefault();
-    packing.push({
-      id: Date.now(),
-      text: document.getElementById("packText").value.trim(),
-      cat: document.getElementById("packCat").value,
-      done: false
-    });
-    document.getElementById("packText").value = "";
-    saveState();
-    renderPacking();
-  });
+        function renderPacking() {
+            const done = packing.filter(p => p.done).length;
+            document.getElementById("packingList").innerHTML =
+                `<p style="font-size:0.84rem;color:var(--muted);margin:6px 0;">已完成 <strong>${done} / ${packing.length}</strong> 項</p>` +
+                packing.map(p => `
+            <div class="check-item ${p.done ? 'done' : ''}">
+              <label>
+                <input type="checkbox" ${p.done ? 'checked' : ''} onchange="togglePack(${p.id})" />
+                <span>${p.text} <small class="badge">${p.cat}</small></span>
+              </label>
+              <button class="btn btn-sm btn-danger" onclick="deletePack(${p.id})">刪</button>
+            </div>
+          `).join("");
+        }
 
-  function togglePack(id) {
-    packing = packing.map(p => p.id === id ? { ...p, done: !p.done } : p);
-    saveState();
-    renderPacking();
-  }
-
-  function deletePack(id) {
-    packing = packing.filter(p => p.id !== id);
-    saveState();
-    renderPacking();
-  }
-
-  function renderPacking() {
-    const done = packing.filter(p => p.done).length;
-    document.getElementById("packingList").innerHTML =
-      `<p style="font-size:0.84rem;color:var(--muted);margin:6px 0;">已完成 <strong>${done} / ${packing.length}</strong> 項</p>` +
-      packing.map(p => `
-        <div class="check-item ${p.done?'done':''}">
-          <label>
-            <input type="checkbox" ${p.done?'checked':''} onchange="togglePack(${p.id})" />
-            <span>${p.text} <small class="badge">${p.cat}</small></span>
-          </label>
-          <button class="btn btn-sm btn-danger" onclick="deletePack(${p.id})">刪</button>
-        </div>
-      `).join("");
-  }
-
-  renderNav();
-  renderSchedule();
-  renderExpenses();
-  renderPacking();
+        renderNav();
+        renderSchedule();
+        renderPacking();
     </script>
 </body>
 </html>
