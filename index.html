@@ -385,6 +385,20 @@
                 .bottom-nav button.active {
                     color: var(--primary);
                 }
+
+        .link-btn {
+            display: inline-block;
+            margin-top: 8px;
+            margin-right: 6px;
+            padding: 7px 12px;
+            background: var(--primary);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            box-shadow: 2px 2px 0 var(--primary-dark);
+        }
     </style>
 </head>
 <body>
@@ -436,6 +450,7 @@
         </section>
 
         <!-- Page 3: 交通票券 -->
+        <!-- Page 3: 交通票券（含截圖時刻表＋即時查詢按鈕） -->
         <section id="page-transport" class="page">
             <div class="card">
                 <h2>🎫 主要票券總覽</h2>
@@ -444,7 +459,7 @@
                         <thead><tr><th>票券名稱</th><th>參考價</th><th>適用範圍與重點</th></tr></thead>
                         <tbody>
                             <tr>
-                                <td><strong>近鐵 5 日券（普通版）</strong></td>
+                                <td><strong>近鐵 5 日券（Plus版）</strong></td>
                                 <td>¥4,900</td>
                                 <td>1/2–1/6 區間搭乘近鐵一般電車（急行/普通）。<br>搭「特急」需另買特急指定席券；三重交通巴士改刷 IC 卡。</td>
                             </tr>
@@ -469,42 +484,52 @@
             </div>
 
             <div class="card">
-                <h2>✈️ 機場 ↔ 名古屋市區</h2>
-                <ul>
-                    <li><strong>去程（12/30）：</strong>中部國際機場 → 名鐵 <strong>μ-SKY 特急</strong>（24 分鐘，¥1,440 含特急券）至「金山站」→ 轉地鐵名城線至「榮站」（8 分鐘，¥210）。</li>
-                    <li><strong>回程（1/10）：</strong>名鐵名古屋站 → 中部國際機場（寄放行李）→ 名鐵常滑線往返常滑站（約 4–5 分鐘）→ 機場報到搭 JX839。</li>
-                </ul>
+                <h2>🚌 1/2 長島 Outlet ↔ 名花之里 ↔ 名古屋（日祝日ダイヤ）</h2>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>路段</th><th>班次時間參考</th><th>車程 / 票價</th></tr></thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>名鐵 BC → 長島溫泉</strong><br>（4 樓 22 號）</td>
+                                <td>依當日現場班次出發（直達巴士）</td>
+                                <td>50–55 分 / ¥1,400</td>
+                            </tr>
+                            <tr>
+                                <td><strong>長島溫泉 → 名花之里</strong><br>（高速・名鉄/三重）</td>
+                                <td>15:10→15:25｜15:30→15:45｜15:50→16:05<br>16:10→16:25｜16:30→16:45</td>
+                                <td>15 分 / ¥550</td>
+                            </tr>
+                            <tr>
+                                <td><strong>名花之里 → 近鐵長島站</strong><br>（100 直通巴士）</td>
+                                <td>18:15→18:27｜18:35→18:47｜18:55→19:07<br>19:15→19:27｜19:35→19:47｜19:50→20:02<br>20:10→20:22｜20:30→20:42</td>
+                                <td>12 分 / ¥250</td>
+                            </tr>
+                            <tr>
+                                <td><strong>近鐵長島 → 近鐵名古屋</strong><br>（急行・乘換 0）</td>
+                                <td>19:09 → 19:29</td>
+                                <td>20 分 / ¥490（Pass 含）</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <a class="link-btn" href="https://www.sanco.co.jp/krs/search/result?dep=1051&arr=1151&timecd=1&date=2027-01-02&time=15%3A00" target="_blank" rel="noopener">🔍 查 1/2 三重交通巴士</a>
             </div>
 
             <div class="card">
-                <h2>🚌 1/2 長島 Outlet ＋ 名花之里交通拆解</h2>
+                <h2>🚆 1/3 名古屋 ↔ 湯之山溫泉（御在所）</h2>
                 <div class="table-wrap">
                     <table>
-                        <thead><tr><th>路段</th><th>交通方式</th><th>參考費用</th><th>五日券</th></tr></thead>
+                        <thead><tr><th>方向</th><th>轉乘明細（於近鐵四日市轉車）</th><th>總計 / 票價</th></tr></thead>
                         <tbody>
                             <tr>
-                                <td>名鐵巴士中心 → 長島溫泉 Outlet</td>
-                                <td>直達巴士（<strong>4 樓 22 號</strong>乘車處，約 50–55 分）</td>
-                                <td>¥1,400</td>
-                                <td><span class="badge warn">不適用</span></td>
+                                <td><strong>去程</strong><br>名古屋 → 湯之山溫泉</td>
+                                <td>08:38 名古屋發 → 09:13 四日市（35 分）<br>（乘換 3 分・等 15 分）<br>09:31 四日市發 → 09:56 湯之山溫泉（25 分）</td>
+                                <td>1h18m / ¥1,030<br><span class="badge ok">Pass 免費</span></td>
                             </tr>
                             <tr>
-                                <td>長島溫泉 → 名花之里</td>
-                                <td>三重交通巴士（依當日時刻表候車）</td>
-                                <td>¥550</td>
-                                <td><span class="badge warn">不適用</span></td>
-                            </tr>
-                            <tr>
-                                <td>名花之里 → 近鐵長島站</td>
-                                <td>點燈期間直達巴士</td>
-                                <td>¥250</td>
-                                <td><span class="badge">PLUS版含</span></td>
-                            </tr>
-                            <tr>
-                                <td>近鐵長島站 → 近鐵名古屋</td>
-                                <td>近鐵電車</td>
-                                <td>依一般車資</td>
-                                <td><span class="badge ok">包含</span></td>
+                                <td><strong>回程</strong><br>湯之山溫泉 → 名古屋</td>
+                                <td>17:36 湯之山溫泉發 → 18:02 四日市（26 分）<br>（乘換 3 分・等 5 分）<br>18:10 四日市發 → 18:49 名古屋（39 分）</td>
+                                <td>1h13m / ¥1,030<br><span class="badge ok">Pass 免費</span></td>
                             </tr>
                         </tbody>
                     </table>
@@ -512,46 +537,43 @@
             </div>
 
             <div class="card">
-                <h2>🚆 1/3–1/6 近鐵區間與額外費用</h2>
+                <h2>🕒 1/5 伊勢・宇治山田 ↔ 名古屋／內宮</h2>
                 <div class="table-wrap">
                     <table>
-                        <thead><tr><th>日期</th><th>路段</th><th>普通版 Pass</th><th>另外支付 / 備註</th></tr></thead>
+                        <thead><tr><th>路線</th><th>班次 / 經路</th><th>時間 / 備註</th><th>參考票價</th></tr></thead>
                         <tbody>
                             <tr>
-                                <td><strong>1/3</strong><br>御在所</td>
-                                <td>名古屋 ↔ 湯之山溫泉（四日市轉車）<br>湯之山溫泉 ↔ 御在所纜車前<br>AQUAIGNIS ↔ 湯之山溫泉</td>
-                                <td><span class="badge ok">電車免費</span></td>
-                                <td>公車刷 IC 卡（PLUS版才含巴士）<br>御在所纜車另購（持 Pass 享 7 折，¥2,600→約 ¥1,800）</td>
+                                <td><strong>近鐵名古屋 → 宇治山田</strong><br>（急行・乘換 0）</td>
+                                <td>經路 1<br>經路 2</td>
+                                <td>07:31 → 09:13（1h42m，伊勢中川停 1 分）<br>08:19 → 10:04（1h45m，伊勢中川停 2 分）</td>
+                                <td>¥1,740<br><span class="badge ok">Pass 免費</span></td>
                             </tr>
                             <tr>
-                                <td><strong>1/4</strong><br>四日市</td>
-                                <td>近鐵名古屋 ↔ 近鐵四日市</td>
-                                <td><span class="badge ok">電車免費</span></td>
-                                <td>免買特急券，搭急行即可</td>
+                                <td><strong>伊勢市站前 → 內宮前</strong><br>（平日ダイヤ）</td>
+                                <td>巴士參考</td>
+                                <td>10:07→10:20｜10:19→10:39｜10:31→10:51<br>10:35→10:54｜10:40→11:02</td>
+                                <td>¥520</td>
                             </tr>
                             <tr>
-                                <td><strong>1/5</strong><br>伊勢</td>
-                                <td>名古屋 ↔ 伊勢市／宇治山田<br>伊勢市／宇治山田 ↔ 內宮前</td>
-                                <td><span class="badge ok">電車免費</span></td>
-                                <td>搭急行免加價；若改搭特急需另購特急券約 ¥1,340/趟<br>內宮公車刷 IC 卡（PLUS版才含巴士）</td>
-                            </tr>
-                            <tr>
-                                <td><strong>1/6</strong><br>鳥羽／橫山</td>
-                                <td>名古屋 ↔ 鳥羽／鵜方<br>鳥羽 ↔ 鵜方<br>鵜方 ↔ 橫山展望台</td>
-                                <td><span class="badge ok">電車免費</span></td>
-                                <td>特急券另購<br>鵜方 ↔ 橫山需搭計程車（單程約 ¥1,800）</td>
+                                <td><strong>宇治山田 → 近鐵名古屋</strong><br>（急行・乘換 0）</td>
+                                <td>經路 1</td>
+                                <td>17:38 → 19:26（1h48m，伊勢中川停 3 分）</td>
+                                <td>¥1,740<br><span class="badge ok">Pass 免費</span></td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
+                <a class="link-btn" href="https://www.sanco.co.jp/krs/search/result?dep=7023&arr=7351&timecd=1&date=2027-01-05&time=10%3A00" target="_blank" rel="noopener">🔍 查 1/5 三重交通巴士（伊勢市→內宮）</a>
             </div>
 
             <div class="card">
-                <h2>🏙️ 1/7–1/9 其他市區與近郊交通</h2>
+                <h2>✈️ 機場 ↔ 市區 ＆ 1/7–1/9 其他交通</h2>
                 <ul>
-                    <li><strong>1/7 犬山城：</strong>名鐵名古屋站「名鐵服務台」現場購買 <strong>犬山城下町切符（¥1,950）</strong>，可當天或提前一天買，搭特急免加價（搭 μ-SKY 需另購特急券）。</li>
-                    <li><strong>1/8 清洲城：</strong>不在名古屋地鐵範圍，搭 <strong>JR 東海道本線</strong>至清洲站（¥200）或名鐵至新清洲站（¥240），步行約 15 分鐘。</li>
-                    <li><strong>1/9 大須商店街：</strong>地鐵鶴舞線「大須觀音站」或名城線「上前津站」下車，全程步行可達。</li>
+                    <li><strong>去程（12/30）：</strong>中部機場 → 名鐵 <strong>μ-SKY</strong>（24 分，¥1,440）至金山 → 地鐵名城線至榮（8 分，¥210）。</li>
+                    <li><strong>1/6 鳥羽／橫山：</strong>名古屋 ↔ 鳥羽／鵜方（Pass 含電車，特急券另購）；鵜方 ↔ 橫山展望台搭計程車（約 ¥1,800）。</li>
+                    <li><strong>1/7 犬山城：</strong>名鐵名古屋站服務台買 <strong>犬山城下町切符（¥1,950）</strong>。</li>
+                    <li><strong>1/8 清洲城：</strong>JR 東海道本線至清洲站（¥200）或名鐵新清洲站（¥240），步行 15 分。</li>
+                    <li><strong>1/9 大須商店街：</strong>地鐵鶴舞線「大須觀音站」或名城線「上前津站」下車。</li>
                 </ul>
             </div>
         </section>
@@ -673,15 +695,15 @@
                 date: "1/5", week: "二", title: "伊勢神宮參拜 ↔ 托福橫丁海鮮美食（Pass Day 4）", stay: "Via Inn",
                 items: [
                     { time: "07:00–07:30", mode: "飯店", stay: "30分", title: "🏨 飯店早餐", note: "吃完再出發。" },
-                    { time: "07:40–09:10", mode: "近鐵急行", stay: "90分", title: "名古屋 → 伊勢市", note: "優先搭急行免特急券；依 2027 班次挑最順的一班。" },
+                    { time: "07:31–09:13", mode: "近鐵急行", stay: "1h42m", title: "名古屋 → 宇治山田（截圖經路 1）", note: "參考 ¥1,740（伊勢中川停 1 分）；另可選 08:19→10:04 經路 2。" },
                     { time: "09:10–09:25", mode: "步行", stay: "15分", title: "伊勢市站 → 伊勢神宮・外宮", note: "外宮就在站附近，步行即可。" },
                     { time: "09:25–10:30", mode: "參拜", stay: "65分", title: "⛩️ 伊勢神宮・外宮", note: "豐受大神宮，慢慢參拜。" },
                     { time: "10:30–10:45", mode: "步行", stay: "15分", title: "回伊勢市站／巴士站", note: "不用趕。" },
-                    { time: "10:45–11:10", mode: "巴士", stay: "25分", title: "伊勢市站 → 內宮前", note: "三重交通巴士（普通版刷 IC 卡，PLUS 版含）。" },
+                    { time: "10:07–11:02", mode: "巴士", stay: "13–22分", title: "伊勢市站前 → 內宮前", note: "截圖平日班次 ¥520：10:07 / 10:19 / 10:31 / 10:35 / 10:40。" },
                     { time: "11:10–13:30", mode: "參拜", stay: "2h20m", title: "⛩️ 伊勢神宮・內宮", note: "宇治橋 → 五十鈴川 → 正宮 → 荒祭宮。" },
                     { time: "13:30–16:00", mode: "步行", stay: "2.5小時", title: "🍡 おはらい町 ＋ おかげ横丁（托福橫丁）", note: "午餐、赤福、甜點、伴手禮，留足時間慢慢逛。" },
                     { time: "16:00–16:30", mode: "休息", stay: "30分", title: "☕ 下午茶／最後休息", note: "看體力決定（赤福茶房等），並判斷 16:30 後選方案 A 或 B。" },
-                    { time: "16:30–18:00", mode: "近鐵", stay: "90分", title: "方案 B：直接伊勢 → 名古屋", note: "不去鳥羽非常輕鬆，約 18:00 前後回到名古屋。（若體力夠可改方案 A 去鳥羽一番街吃海鮮晚餐，19:00–20:30 回名古屋）" }
+                    { time: "17:38–19:26", mode: "近鐵急行", stay: "1h48m", title: "宇治山田 → 近鐵名古屋（截圖班次）", note: "¥1,740（伊勢中川停 3 分）；若不去鳥羽可提早於 16:30–17:00 返程。" }
                 ]
             },
             {
@@ -767,8 +789,8 @@
         function renderNav() {
             document.getElementById("mobileNav").innerHTML = TABS.map(t =>
                 `<button class="${activeTab === t.id ? 'active' : ''}" onclick="switchTab('${t.id}')">
-            <span class="icon">${t.icon}</span><span>${t.label}</span>
-          </button>`
+                <span class="icon">${t.icon}</span><span>${t.label}</span>
+              </button>`
             ).join("");
         }
 
@@ -783,21 +805,21 @@
         function renderSchedule() {
             document.getElementById("dayPills").innerHTML = DAYS.map((d, i) =>
                 `<div class="day-pill ${i === activeDay ? 'active' : ''}" onclick="activeDay=${i};renderSchedule()">
-            <div class="d">${d.date}</div><div class="w">(${d.week})</div>
-          </div>`
+                <div class="d">${d.date}</div><div class="w">(${d.week})</div>
+              </div>`
             ).join("");
             const cur = DAYS[activeDay];
             document.getElementById("dayDetail").innerHTML = `
-          <h2>Day ${activeDay + 1}（${cur.date} ${cur.week}）｜${cur.title}</h2>
-          <p style="margin:0 0 12px;"><span class="badge ok">🏨 ${cur.stay}</span></p>
-          ${cur.items.map(it => `
-            <div class="timeline-item">
-              <div class="timeline-time">${it.time} <span class="badge">${it.mode}</span> <span class="badge warn">${it.stay}</span></div>
-              <div class="timeline-title">${it.title}</div>
-              <div class="timeline-meta">${it.note}</div>
-            </div>
-          `).join("")}
-        `;
+              <h2>Day ${activeDay + 1}（${cur.date} ${cur.week}）｜${cur.title}</h2>
+              <p style="margin:0 0 12px;"><span class="badge ok">🏨 ${cur.stay}</span></p>
+              ${cur.items.map(it => `
+                <div class="timeline-item">
+                  <div class="timeline-time">${it.time} <span class="badge">${it.mode}</span> <span class="badge warn">${it.stay}</span></div>
+                  <div class="timeline-title">${it.title}</div>
+                  <div class="timeline-meta">${it.note}</div>
+                </div>
+              `).join("")}
+            `;
         }
 
         document.getElementById("packingForm").addEventListener("submit", e => {
@@ -830,14 +852,14 @@
             document.getElementById("packingList").innerHTML =
                 `<p style="font-size:0.84rem;color:var(--muted);margin:6px 0;">已完成 <strong>${done} / ${packing.length}</strong> 項</p>` +
                 packing.map(p => `
-            <div class="check-item ${p.done ? 'done' : ''}">
-              <label>
-                <input type="checkbox" ${p.done ? 'checked' : ''} onchange="togglePack(${p.id})" />
-                <span>${p.text} <small class="badge">${p.cat}</small></span>
-              </label>
-              <button class="btn btn-sm btn-danger" onclick="deletePack(${p.id})">刪</button>
-            </div>
-          `).join("");
+                <div class="check-item ${p.done ? 'done' : ''}">
+                  <label>
+                    <input type="checkbox" ${p.done ? 'checked' : ''} onchange="togglePack(${p.id})" />
+                    <span>${p.text} <small class="badge">${p.cat}</small></span>
+                  </label>
+                  <button class="btn btn-sm btn-danger" onclick="deletePack(${p.id})">刪</button>
+                </div>
+              `).join("");
         }
 
         renderNav();
